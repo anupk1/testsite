@@ -32,11 +32,11 @@ function parse(){const t=$('email').value;state.candidates=candidates(t);const g
 function toast(t){$('toast').textContent=t;setTimeout(()=>$('toast').textContent='',2200)}
 async function copy(){if(gate())return;try{await navigator.clipboard.writeText(ticket());toast('Ticket copied to clipboard.')}catch(e){$('preview').focus();$('preview').select();toast('Clipboard unavailable. Press Ctrl+C.')}}
 $('sample').addEventListener('change',e=>{const s=samples[Number(e.target.value)];if(s){$('email').value=s[1];parse()}});
-$('email').addEventListener('input',()=>{if($('email').value.trim())parse();else{state={awb:'',noAwb:false,issue:'',other:'',loc:'',action:'',custom:'',priority:'',candidates:[]};render()}});
+$('email').addEventListener('input',()=>{if($('email').value.trim())parse();else{state={awb:'',noAwb:false,issue:'',other:'',loc:'',action:'',custom:false,customText:'',priority:'',candidates:[]};render()}});
 $('awb').addEventListener('input',e=>{state.awb=e.target.value.replace(/[^\d, -]/g,'');render()});$('noAwb').onchange=e=>{state.noAwb=e.target.checked;if(state.noAwb)state.awb='';render()};
 $('other').oninput=e=>{state.other=e.target.value;render()};$('loc').oninput=e=>{state.loc=e.target.value;render()};
-$('action').onchange=e=>{state.custom=e.target.value==='Other action…'?'':false;state.action=state.custom!==false?'':e.target.value;render();if(state.custom!==false)$('custom').focus()};
-$('custom').oninput=e=>{state.custom=e.target.value;render()};
+$('action').onchange=e=>{state.custom=e.target.value==='Other action…';state.action=state.custom?'':e.target.value;state.customText='';render();if(state.custom)$('custom').focus()};
+$('custom').oninput=e=>{state.customText=e.target.value;render()};
 $('copy').onclick=copy;$('reset').onclick=()=>{state={awb:'',noAwb:false,issue:'',other:'',loc:'',action:'',custom:'',priority:'',candidates:[]};$('email').value='';$('sample').value='';$('toast').textContent='';render()};
 samples.forEach((s,i)=>$('sample').add(new Option(s[0],i)));document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();copy()}if(e.key==='Escape')$('reset').click()});render();
 </script></body></html>
